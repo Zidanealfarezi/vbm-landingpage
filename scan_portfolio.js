@@ -6,7 +6,10 @@ const OUTPUT_FILE = './portfolio-data.json';
 const WEB_DIR = './portfolio-web'; // versi ringan foto (webp), dipakai bila ada
 const PAGE_FILE = './index.html';
 // Proyek yang punya model 3D di booth3d/
-const MODEL_3D = { 'ECLAT HOUSE': 'eclat', 'BOOTH PORTABLE': 'sunkist' };
+const MODEL_3D = {
+    'BOOTH PORTABLE': 'sunkist', 'COCONI': 'coconi', 'DEARME JEWELRY': 'dearme', 'ECLAT HOUSE': 'eclat',
+    'GLAM PARFUME': 'glam', 'GRANDVILLE': 'grandville', "IM'IN": 'imin', 'MILARI X MARIA KARINA': 'milari',
+};
 const VALID_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
 
 const escapeHtml = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -18,8 +21,7 @@ function card(project, index) {
     const src = fs.existsSync(web) ? web.slice(2) : project.image;
     const model = MODEL_3D[project.title];
     const link = model ? `
-                        <a href="#booth-3d" data-booth3d="${model}" aria-label="Lihat 3D ${title}"
-                            class="absolute top-4 right-4 bg-primary hover:bg-white text-brand-black px-4 py-3 text-xs font-black uppercase transition-colors">Lihat 3D</a>` : '';
+                        <a href="#3d-${model}" aria-label="Lihat ${title} dalam 3D" class="absolute inset-0"></a>` : '';
     return `                    <div class="relative h-[450px] overflow-hidden group border border-brand-black/5" data-aos="fade-up" data-aos-delay="${(index % 4) * 100}">
                         <img alt="Booth ${title.replace(/^BOOTH /, '')} karya Vendor Booth Medan" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
                             width="600" height="450" loading="lazy" src="${src}" />

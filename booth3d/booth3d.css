@@ -1,47 +1,48 @@
-/* Bagian "Lihat booth dalam 3D": mengikuti gaya situs (hitam, kuning, sudut tajam) */
+/* Tur booth 3D: panggung menempel di layar, halaman yang digulir menggerakkan kamera */
+.b3{background:#0a0a0a;color:#fff;--tinggi:calc(100vh - 80px)}
+@supports(height:100svh){.b3{--tinggi:calc(100svh - 80px)}}
 .b3 [hidden]{display:none!important}
-.b3 button{min-height:44px;font-weight:800;font-size:14px;line-height:1.2;border:2px solid #0A0A0A;background:#fff;color:#0A0A0A;cursor:pointer;transition:background .15s,color .15s}
-.b3 button:hover{background:#0A0A0A;color:#fff}
-.b3 button[aria-pressed=true]{background:#FFDE00;color:#0A0A0A}
-.b3 :is(button,canvas,input,a):focus-visible{outline:3px solid #0A0A0A;outline-offset:3px;box-shadow:0 0 0 3px #FFDE00}
-.b3-tabs{display:flex}
-.b3-tabs button{padding:12px 24px;font-size:16px}
-.b3-tabs button+button{margin-left:-2px}
-.b3-stage{position:relative;height:min(74vh,660px);min-height:440px;background:#15161c;overflow:hidden}
-.b3-stage canvas,.b3-poster,.b3-photo{position:absolute;inset:0;width:100%;height:100%}
-.b3-stage canvas{display:block;cursor:grab;opacity:0;transition:opacity .3s}
+.b3-jalur{position:relative;height:calc(var(--tinggi) * 13)}
+.b3-stage{position:sticky;top:80px;height:var(--tinggi);min-height:420px;overflow:hidden;background:#0a0a0a}
+.b3-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y;cursor:grab}
 .b3-stage canvas:active{cursor:grabbing}
-.b3.siap canvas{opacity:1}
-.b3.siap .b3-poster{display:none}
-.b3-poster{object-fit:cover}
-.b3-photo{object-fit:contain;pointer-events:none}
-.b3-status{position:absolute;left:16px;top:16px;margin:0;background:#0A0A0A;color:#fff;padding:10px 14px;font-size:14px;font-weight:600;max-width:calc(100% - 32px)}
-.b3-zoom{position:absolute;right:16px;top:16px;display:grid}
-.b3-zoom button{width:46px;font-size:22px}
-.b3-zoom button+button{margin-top:-2px}
-.b3-wipe{position:absolute;inset:0;pointer-events:none}
-.b3-wipe::before{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#FFDE00}
-.b3-wipe span{position:absolute;top:16px;background:#FFDE00;color:#0A0A0A;font-size:13px;font-weight:800;padding:5px 10px;white-space:nowrap}
-.b3-wipe span:first-of-type{right:calc(100% - var(--x) + 10px)}
-.b3-wipe span:last-of-type{left:calc(var(--x) + 10px)}
-.b3-bar{display:flex;gap:16px;align-items:center;padding:12px 16px;background:#0A0A0A}
-.b3-bar label{color:#fff;font-size:14px;font-weight:600}
-.b3-bar input{flex:1;min-width:0;height:44px;accent-color:#FFDE00;background:none;border:0;padding:0}
-.b3-bar button{padding:0 18px;border-color:#fff}
-.b3-under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;margin-top:20px}
-.b3-under h3{font-size:16px;margin:0 0 10px}
-.b3-views{display:flex;flex-wrap:wrap;gap:8px}
-.b3-views button{padding:8px 18px}
-.b3-photos{display:flex;gap:8px}
-.b3-photos button{padding:0;width:84px;height:84px;overflow:hidden}
-.b3-photos button[aria-pressed=true]{outline:4px solid #FFDE00}
-.b3-photos img{width:100%;height:100%;object-fit:cover}
-.b3-note{margin:18px 0 0;font-size:14px;line-height:1.6;color:#4b5563;max-width:62ch}
-@media(max-width:767px){
-.b3-tabs button{flex:1;padding:10px 8px;font-size:14px}
-.b3-stage{height:auto;min-height:0;aspect-ratio:4/5;max-height:78vh}
-.b3-under{grid-template-columns:minmax(0,1fr)}
-.b3-bar label{display:none}
-.b3-zoom,.b3-status{top:10px}.b3-zoom{right:10px}.b3-status{left:10px}
+.b3-foto{position:absolute;opacity:0;pointer-events:none;object-fit:cover;max-width:none}
+.b3-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a0a0af2 0,#0a0a0ad9 24%,#0a0a0a00 44%)}
+.b3-teks{z-index:1;position:absolute;left:max(40px,calc((100% - 1200px)/2));bottom:56px;width:min(27vw,340px);pointer-events:none}
+.b3-tanda{display:flex;gap:6px;margin-bottom:28px}
+.b3-tanda i{--isi:0;flex:1;height:4px;background:linear-gradient(90deg,#ffde00 calc(var(--isi)*100%),#ffffff40 0)}
+.b3-daftar{display:grid;margin:0;padding:0;list-style:none}
+.b3-bab{grid-area:1/1;align-self:start;opacity:0;transition:opacity .35s}
+.b3-bab.kini{opacity:1}
+.b3-bab h3{font-size:clamp(28px,3vw,44px);line-height:1.02;margin:0 0 14px;color:#fff;text-wrap:balance}
+.b3-bab p{margin:0;font-size:16px;line-height:1.55;color:#d6d6d6}
+.b3-label{display:grid;margin:0 0 14px;font-size:14px;font-weight:700;color:#ffde00}
+.b3-label span{grid-area:1/1;transition:opacity .3s}
+.b3-label span+span,.b3.foto .b3-label span:first-child{opacity:0}
+.b3.foto .b3-label span+span{opacity:1}
+.b3-status{position:absolute;left:0;right:0;top:50%;margin:0;text-align:center;font-size:15px;color:#d6d6d6}
+.b3-titik{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:80px}
+.b3-lewati{position:absolute;left:16px;top:-80px;z-index:2;background:#ffde00;color:#0a0a0a;padding:12px 18px;font-weight:800}
+.b3-lewati:focus{top:16px}
+.b3-note{font-size:14px;line-height:1.6;color:#b5b5b5;max-width:68ch}
+/* Tanpa JavaScript atau WebGL: daftar booth biasa */
+.b3.datar .b3-jalur,.b3.datar .b3-stage{height:auto;min-height:0;position:static}
+.b3.datar .b3-stage::after{display:none}
+.b3.datar :is(canvas,.b3-foto,.b3-tanda,.b3-label,.b3-titik){display:none}
+.b3.datar .b3-teks{position:static;width:auto;max-width:1280px;margin:auto;padding:0 40px 40px}
+.b3.datar .b3-daftar{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.b3.datar .b3-bab{grid-area:auto;opacity:1;align-self:start}
+.b3.datar .b3-status{position:static;padding:0 0 32px}
+@media(max-width:899px){
+.b3{--tinggi:calc(100vh - 72px)}
+@supports(height:100svh){.b3{--tinggi:calc(100svh - 72px)}}
+.b3-stage{top:72px}.b3-titik{scroll-margin-top:72px}
+.b3-teks{left:16px;right:16px;bottom:20px;width:auto;padding-right:88px}
+.b3-stage::after{background:linear-gradient(0deg,#0a0a0af2 0,#0a0a0acc 20%,#0a0a0a00 38%)}
+.b3-tanda{margin:0 -88px 14px 0;gap:4px}
+.b3-bab h3{font-size:26px;margin-bottom:6px}
+.b3-bab p{font-size:14px;line-height:1.5}
+.b3-label{margin-bottom:6px}
+.b3.datar .b3-teks{padding:0 16px 32px}
 }
 @media(prefers-reduced-motion:reduce){.b3 *{transition:none!important}}
