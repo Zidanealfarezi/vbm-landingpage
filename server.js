@@ -17,6 +17,7 @@ http.createServer((req, res) => {
         '.png': 'image/png',
         '.jpg': 'image/jpg',
         '.gif': 'image/gif',
+        '.webp': 'image/webp',
         '.svg': 'image/svg+xml',
         '.ico': 'image/x-icon',
     };
