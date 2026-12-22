@@ -154,7 +154,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=alternate_email,camera,chat,door_sliding,event_available,local_shipping,location_on,payments,phone,schedule,social_leaderboard,storefront,verified&amp;display=block"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=alternate_email,camera,location_on,payments,phone,schedule,social_leaderboard,verified&amp;display=block"
         rel="stylesheet" />
     <link
         href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap"
@@ -167,7 +167,7 @@
 
     <!-- Dibuat dari tailwind.css. Setelah mengubah class, jalankan perintah di tailwind.config.js -->
     <link href="style.css" rel="stylesheet">
-    <noscript><style>.b3-jalur,.b3-stage{height:auto!important;position:static!important}.b3-teks{position:static!important;width:auto!important;padding:0 40px 40px}.b3-daftar{gap:24px}.b3-bab{grid-area:auto!important;opacity:1!important}.b3-stage canvas,.b3-foto,.b3-tanda,.b3-label{display:none!important}</style></noscript>
+    <noscript><style>.b3-jalur,.b3-stage,.b3-awal,.b3-daftar{position:static!important;height:auto!important;width:auto!important}.b3-awal,.b3-bab{opacity:1!important;visibility:visible!important}.b3-awal>.b3-isi{padding-block:32px!important}.satu .b3-aksi,.b3-fakta,.dua .b3-merek{position:static!important;height:auto!important}.b3-daftar{gap:24px;padding:0 40px 40px!important}.b3-bab{grid-area:auto!important}.b3-stage canvas,.b3-gambar,.b3-maju{display:none!important}</style></noscript>
 </head>
 
 <body
@@ -183,11 +183,9 @@
             </div>
             <nav class="hidden md:flex items-center gap-8">
                 <a class="text-xs font-bold tracking-wider hover:text-primary transition-colors uppercase"
-                    href="#layanan">Layanan</a>
-                <a class="text-xs font-bold tracking-wider hover:text-primary transition-colors uppercase"
                     href="#portfolio">Portfolio</a>
                 <a class="text-xs font-bold tracking-wider hover:text-primary transition-colors uppercase"
-                    href="#booth-3d">Booth 3D</a>
+                    href="#layanan">Layanan</a>
                 <a class="text-xs font-bold tracking-wider hover:text-primary transition-colors uppercase"
                     href="#kenapa-kami">Mengapa Kami</a>
                 <a class="text-xs font-bold tracking-wider hover:text-primary transition-colors uppercase"
@@ -201,245 +199,68 @@
     </header>
 
     <main>
-        <section class="relative min-h-[700px] flex items-center justify-center py-20 px-4 overflow-hidden">
-            <div class="absolute inset-0 z-0">
-                <div class="absolute inset-0 bg-brand-black/70 z-10"></div>
-                <!-- Parallax effect on image -->
-                <img alt="Vendor Booth Medan Exhibition Design" class="w-full h-full object-cover animate-pulse-slow"
-                    width="1920" height="1080" fetchpriority="high"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCBfRzfg1JFUlEBd4Uzj-KOkHr2EMbRjdbaf9iYZ9X3DnNreD3t_UvrWQGUpA36S0gzJuthNYmZWFouwLOQPZCCB88tLw9_AemFdDNuIqcqeqS_IZnw73X6k8wzeIZNVeQ2ieQYnoSVzJMFKZchEYrRtSKcqn5BLp8KnrPzxR9dk7eKSCafGE-jDP8kLI104_eVXTvqW7SuO5AJiNG5MxljcGYY7f05V_wYOO2Do9vUf3DuHy0npo_2eYO4uBpguV0vkAP1vwUD5Q=w1200-h800-p-k-no-nu" />
-            </div>
-            <div class="relative z-20 max-w-[1000px] mx-auto text-center text-white px-4">
-                <h1 class="text-4xl md:text-7xl mb-6 leading-[1.1]">
-                    Vendor Booth <span class="text-primary">Medan</span> & Jasa Pembuatan Booth Terbaik
-                </h1>
-                <p class="text-lg md:text-xl font-medium mb-10 max-w-2xl mx-auto text-gray-300" data-aos="fade-up"
-                    data-aos-delay="400">
-                    Vendor Booth Medan adalah spesialis vendor pameran, produksi event, dan jasa pembuatan booth custom
-                    dengan kualitas pengerjaan terbaik dan tepat waktu.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="600">
-                    <a href="https://wa.me/6289512548453" target="_blank"
-                        class="bg-primary hover:bg-white text-brand-black px-10 py-5 text-lg font-black flex items-center justify-center gap-3 transition-colors hover:scale-105 active:scale-95 shadow-lg shadow-primary/20">
-                        <span class="material-symbols-outlined">chat</span>
-                        KONSULTASI GRATIS VIA WHATSAPP
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-24 bg-white dark:bg-brand-charcoal" id="layanan">
-            <div class="max-w-[1280px] mx-auto px-4 sm:px-10">
-                <div class="mb-16" data-aos="fade-right">
-                    <div class="w-20 h-2 bg-primary mb-6"></div>
-                    <h2 class="text-4xl mb-4">Layanan Vendor Booth & Pameran</h2>
-                    <p class="text-gray-500 max-w-xl">Solusi lengkap untuk kebutuhan promosi fisik dan branding event
-                        Anda dengan standar kualitas premium.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- Service 1 -->
-                    <div class="group p-8 border-2 border-brand-black bg-white hover:bg-brand-black hover:text-white transition-all hover:-translate-y-2 duration-300"
-                        data-aos="fade-up" data-aos-delay="0">
-                        <div class="text-brand-black group-hover:text-primary mb-6 transition-colors">
-                            <span class="material-symbols-outlined !text-5xl">storefront</span>
-                        </div>
-                        <h3 class="text-xl mb-3">Exhibition Booth</h3>
-                        <p class="text-gray-500 group-hover:text-gray-400 text-sm leading-relaxed transition-colors">
-                            Jasa pembuatan booth pameran custom di Medan sesuai identitas brand Anda untuk menarik
-                            perhatian pengunjung.
-                        </p>
-                    </div>
-                    <!-- Service 2 -->
-                    <div class="group p-8 border-2 border-brand-black bg-white hover:bg-brand-black hover:text-white transition-all hover:-translate-y-2 duration-300"
-                        data-aos="fade-up" data-aos-delay="100">
-                        <div class="text-brand-black group-hover:text-primary mb-6 transition-colors">
-                            <span class="material-symbols-outlined !text-5xl">event_available</span>
-                        </div>
-                        <h3 class="text-xl mb-3">Event Production</h3>
-                        <p class="text-gray-500 group-hover:text-gray-400 text-sm leading-relaxed transition-colors">
-                            Manajemen produksi event lengkap mulai dari panggung, backdrop, hingga rigging profesional.
-                        </p>
-                    </div>
-                    <!-- Service 3 -->
-                    <div class="group p-8 border-2 border-brand-black bg-white hover:bg-brand-black hover:text-white transition-all hover:-translate-y-2 duration-300"
-                        data-aos="fade-up" data-aos-delay="200">
-                        <div class="text-brand-black group-hover:text-primary mb-6 transition-colors">
-                            <span class="material-symbols-outlined !text-5xl">door_sliding</span>
-                        </div>
-                        <h3 class="text-xl mb-3">Interior Design</h3>
-                        <p class="text-gray-500 group-hover:text-gray-400 text-sm leading-relaxed transition-colors">
-                            Desain dan pengerjaan interior, termasuk pembuatan dan pemasangan lemari.
-                        </p>
-                    </div>
-                    <!-- Service 4 -->
-                    <div class="group p-8 border-2 border-brand-black bg-white hover:bg-brand-black hover:text-white transition-all hover:-translate-y-2 duration-300"
-                        data-aos="fade-up" data-aos-delay="300">
-                        <div class="text-brand-black group-hover:text-primary mb-6 transition-colors">
-                            <span class="material-symbols-outlined !text-5xl">local_shipping</span>
-                        </div>
-                        <h3 class="text-xl mb-3">Portable Booth</h3>
-                        <p class="text-gray-500 group-hover:text-gray-400 text-sm leading-relaxed transition-colors">
-                            Booth praktis, ringan, dan mudah bongkar pasang untuk kebutuhan mobilitas tinggi dan event
-                            cepat.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-24 bg-background-light dark:bg-brand-black" id="portfolio">
-            <div class="max-w-[1280px] mx-auto px-4 sm:px-10">
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
-                    <div data-aos="fade-right">
-                        <div class="w-20 h-2 bg-primary mb-6"></div>
-                        <h2 class="text-4xl mb-2">Portfolio Project</h2>
-                        <p class="text-gray-500">Hasil karya nyata yang telah kami kerjakan untuk berbagai brand
-                            ternama.</p>
-                    </div>
-
-                </div>
-                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
-                    <!-- PORTFOLIO:MULAI (diisi oleh: node scan_portfolio.js) -->
-                    <div class="relative h-[450px] overflow-hidden group border border-brand-black/5" data-aos="fade-up" data-aos-delay="0">
-                        <img alt="Booth PORTABLE karya Vendor Booth Medan" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                            width="600" height="450" loading="lazy" src="portfolio-web/booth-portable.webp" />
-                        <div class="absolute inset-0 bg-brand-black/30 group-hover:bg-brand-black/10 transition-colors"></div>
-                        <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <h3 class="text-white text-xl font-black brand-font uppercase leading-tight">BOOTH PORTABLE</h3>
-                        </div>
-                        <a href="#3d-sunkist" aria-label="Lihat BOOTH PORTABLE dalam 3D" class="absolute inset-0"></a>
-                    </div>
-                    <div class="relative h-[450px] overflow-hidden group border border-brand-black/5" data-aos="fade-up" data-aos-delay="100">
-                        <img alt="Booth COCONI karya Vendor Booth Medan" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                            width="600" height="450" loading="lazy" src="portfolio-web/coconi.webp" />
-                        <div class="absolute inset-0 bg-brand-black/30 group-hover:bg-brand-black/10 transition-colors"></div>
-                        <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <h3 class="text-white text-xl font-black brand-font uppercase leading-tight">COCONI</h3>
-                        </div>
-                        <a href="#3d-coconi" aria-label="Lihat COCONI dalam 3D" class="absolute inset-0"></a>
-                    </div>
-                    <div class="relative h-[450px] overflow-hidden group border border-brand-black/5" data-aos="fade-up" data-aos-delay="200">
-                        <img alt="Booth DEARME JEWELRY karya Vendor Booth Medan" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                            width="600" height="450" loading="lazy" src="portfolio-web/dearme-jewelry.webp" />
-                        <div class="absolute inset-0 bg-brand-black/30 group-hover:bg-brand-black/10 transition-colors"></div>
-                        <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <h3 class="text-white text-xl font-black brand-font uppercase leading-tight">DEARME JEWELRY</h3>
-                        </div>
-                        <a href="#3d-dearme" aria-label="Lihat DEARME JEWELRY dalam 3D" class="absolute inset-0"></a>
-                    </div>
-                    <div class="relative h-[450px] overflow-hidden group border border-brand-black/5" data-aos="fade-up" data-aos-delay="300">
-                        <img alt="Booth ECLAT HOUSE karya Vendor Booth Medan" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                            width="600" height="450" loading="lazy" src="portfolio-web/eclat-house.webp" />
-                        <div class="absolute inset-0 bg-brand-black/30 group-hover:bg-brand-black/10 transition-colors"></div>
-                        <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <h3 class="text-white text-xl font-black brand-font uppercase leading-tight">ECLAT HOUSE</h3>
-                        </div>
-                        <a href="#3d-eclat" aria-label="Lihat ECLAT HOUSE dalam 3D" class="absolute inset-0"></a>
-                    </div>
-                    <div class="relative h-[450px] overflow-hidden group border border-brand-black/5" data-aos="fade-up" data-aos-delay="0">
-                        <img alt="Booth GLAM PARFUME karya Vendor Booth Medan" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                            width="600" height="450" loading="lazy" src="portfolio-web/glam-parfume.webp" />
-                        <div class="absolute inset-0 bg-brand-black/30 group-hover:bg-brand-black/10 transition-colors"></div>
-                        <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <h3 class="text-white text-xl font-black brand-font uppercase leading-tight">GLAM PARFUME</h3>
-                        </div>
-                        <a href="#3d-glam" aria-label="Lihat GLAM PARFUME dalam 3D" class="absolute inset-0"></a>
-                    </div>
-                    <div class="relative h-[450px] overflow-hidden group border border-brand-black/5" data-aos="fade-up" data-aos-delay="100">
-                        <img alt="Booth GRANDVILLE karya Vendor Booth Medan" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                            width="600" height="450" loading="lazy" src="portfolio-web/grandville.webp" />
-                        <div class="absolute inset-0 bg-brand-black/30 group-hover:bg-brand-black/10 transition-colors"></div>
-                        <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <h3 class="text-white text-xl font-black brand-font uppercase leading-tight">GRANDVILLE</h3>
-                        </div>
-                        <a href="#3d-grandville" aria-label="Lihat GRANDVILLE dalam 3D" class="absolute inset-0"></a>
-                    </div>
-                    <div class="relative h-[450px] overflow-hidden group border border-brand-black/5" data-aos="fade-up" data-aos-delay="200">
-                        <img alt="Booth IM'IN karya Vendor Booth Medan" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                            width="600" height="450" loading="lazy" src="portfolio-web/imin.webp" />
-                        <div class="absolute inset-0 bg-brand-black/30 group-hover:bg-brand-black/10 transition-colors"></div>
-                        <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <h3 class="text-white text-xl font-black brand-font uppercase leading-tight">IM'IN</h3>
-                        </div>
-                        <a href="#3d-imin" aria-label="Lihat IM'IN dalam 3D" class="absolute inset-0"></a>
-                    </div>
-                    <div class="relative h-[450px] overflow-hidden group border border-brand-black/5" data-aos="fade-up" data-aos-delay="300">
-                        <img alt="Booth MILARI X MARIA KARINA karya Vendor Booth Medan" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                            width="600" height="450" loading="lazy" src="portfolio-web/milari-x-maria-karina.webp" />
-                        <div class="absolute inset-0 bg-brand-black/30 group-hover:bg-brand-black/10 transition-colors"></div>
-                        <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <h3 class="text-white text-xl font-black brand-font uppercase leading-tight">MILARI X MARIA KARINA</h3>
-                        </div>
-                        <a href="#3d-milari" aria-label="Lihat MILARI X MARIA KARINA dalam 3D" class="absolute inset-0"></a>
-                    </div>
-                    <!-- PORTFOLIO:SELESAI -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Booth 3D: model dan penampil ada di folder booth3d/ -->
-        <section class="b3" id="booth-3d">
-            <a class="b3-lewati" href="#kenapa-kami">Lewati tur 3D</a>
-            <div class="max-w-[1280px] mx-auto px-4 sm:px-10 pt-24 pb-10">
-                <div class="w-20 h-2 bg-primary mb-6"></div>
-                <h2 class="text-4xl mb-2">Lihat Booth dalam 3D</h2>
-                <p class="text-gray-400 max-w-xl">Gulir untuk mengelilingi delapan booth yang pernah kami kerjakan. Di akhir tiap booth, model 3D berubah menjadi foto aslinya.</p>
-            </div>
+        <!-- Pembuka dan portfolio 3D: model dan penampil ada di folder booth3d/ -->
+        <section class="b3" id="portfolio" data-warna="kuning">
+            <a class="b3-lewati" href="#layanan">Lewati tur 3D</a>
             <div class="b3-jalur">
-                <span class="b3-titik" id="3d-sunkist" style="top:2.308%"></span>
-                <span class="b3-titik" id="3d-coconi" style="top:13.846%"></span>
-                <span class="b3-titik" id="3d-dearme" style="top:25.385%"></span>
-                <span class="b3-titik" id="3d-eclat" style="top:36.923%"></span>
-                <span class="b3-titik" id="3d-glam" style="top:48.462%"></span>
-                <span class="b3-titik" id="3d-grandville" style="top:60.000%"></span>
-                <span class="b3-titik" id="3d-imin" style="top:71.538%"></span>
-                <span class="b3-titik" id="3d-milari" style="top:83.077%"></span>
                 <div class="b3-stage">
-                    <canvas role="img" aria-label="Model 3D booth yang bergerak mengikuti scroll"></canvas>
-                    <img class="b3-foto" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+                    <img class="b3-gambar" src="booth3d/pembuka.webp" width="760" height="743" alt="Model 3D booth Eclat House karya Vendor Booth Medan, terurai menjadi dinding, meja, rak, dan papan nama" fetchpriority="high">
+                    <canvas role="img" aria-label="Model 3D delapan booth yang terurai dan menyatu saat halaman digulir"></canvas>
                     <p class="b3-status" role="status" hidden></p>
-                    <div class="b3-teks">
-                        <div class="b3-tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <p class="b3-label" aria-hidden="true"><span>Model 3D</span><span>Foto asli</span></p>
-                        <ul class="b3-daftar">
-                            <li class="b3-bab kini" data-booth="sunkist">
-                                <h3>Booth Portable</h3>
-                                <p>Booth beroda dengan payung krem, keramik merah, dan papan logo Sunkist di bagian depan.</p>
-                            </li>
-                            <li class="b3-bab" data-booth="coconi">
-                                <h3>Coconi</h3>
-                                <p>Rak kawat putih di dua dinding, meja pulau tiga tingkat, dan meja kasir bersudut lengkung.</p>
-                            </li>
-                            <li class="b3-bab" data-booth="dearme">
-                                <h3>Dearme Jewelry</h3>
-                                <p>Meja pulau lonjong dengan garis lampu LED, dinding pasak, dan papan nama menyala.</p>
-                            </li>
-                            <li class="b3-bab" data-booth="eclat">
-                                <h3>Eclat House</h3>
-                                <p>Rak dinding berbentuk organik dengan lampu hangat, meja resepsionis, dan papan nama timbul.</p>
-                            </li>
-                            <li class="b3-bab" data-booth="glam">
-                                <h3>Glam Parfume</h3>
-                                <p>Dinding pink, dua ceruk rak berlis emas, dan meja depan bergelombang.</p>
-                            </li>
-                            <li class="b3-bab" data-booth="grandville">
-                                <h3>Grandville</h3>
-                                <p>Panggung putih, papan nama biru, kanopi bertepi gelombang, dan lima rak produk.</p>
-                            </li>
-                            <li class="b3-bab" data-booth="imin">
-                                <h3>Im'in</h3>
-                                <p>Dua bingkai lengkung berlampu LED, logo bundar, gantungan, dan rak pajang.</p>
-                            </li>
-                            <li class="b3-bab" data-booth="milari">
-                                <h3>Milari x Maria Karina</h3>
-                                <p>Booth sudut warna marun dengan papan nama berpendar merah muda dan cermin lengkung emas.</p>
-                            </li>
-                        </ul>
-                    </div>
+                <div class="b3-awal satu">
+                  <div class="b3-isi">
+                    <h1>Vendor Booth Medan &amp; Jasa Pembuatan Booth</h1>
+                    <p>Spesialis booth pameran custom, produksi event, dan desain interior di Medan. Kami kerjakan sesuai identitas brand Anda dan tepat waktu.</p>
+                    <div class="b3-aksi"><a target="_blank" rel="noopener" class="b3-wa" href="https://wa.me/6289512548453">Konsultasi gratis via WhatsApp</a><span>+62 895 1254 8453</span></div>
+                    <ul class="b3-poin">
+                      <li><b>Exhibition Booth</b>Booth pameran custom sesuai identitas brand.</li>
+                      <li><b>Event Production</b>Panggung, backdrop, hingga rigging.</li>
+                      <li><b>Interior Design</b>Termasuk pembuatan dan pemasangan lemari.</li>
+                      <li><b>Portable Booth</b>Ringan dan mudah dibongkar pasang.</li>
+                    </ul>
+                  </div>
+                  <dl class="b3-fakta">
+                    <div><dt>Pengalaman</dt><dd>2+ tahun</dd></div>
+                    <div><dt>Area layanan</dt><dd>Medan &amp; Sumatera Utara</dd></div>
+                    <div><dt>Konsultasi</dt><dd>Senin–Sabtu, <span class="b3-utuh">09.00–17.00</span></dd></div>
+                    <div><dt>Alamat</dt><dd>Tj. Mulia Hilir, Medan Deli</dd></div>
+                  </dl>
+                </div>
+                <div class="b3-awal dua"><div class="b3-isi">
+                  <h2>Mengapa memilih Vendor Booth Medan?</h2>
+                  <ul class="b3-poin">
+                    <li><b>Desain custom</b>Setiap proyek unik sesuai visi brand Anda.</li>
+                    <li><b>Tepat waktu</b>Komitmen pada deadline event yang ketat.</li>
+                    <li><b>Spesialis lokal</b>Memahami medan dan kebutuhan lokal di Medan.</li>
+                    <li><b>Harga kompetitif</b>Kualitas premium dengan penawaran terbaik.</li>
+                  </ul>
+                  <p class="b3-merek"><b>Pernah kami kerjakan</b>Coconi, Dearme Jewelry, Eclat House, Glam Parfume, Grandville, Im'in, Milari x Maria Karina</p>
+                </div></div>
+                <ul class="b3-daftar">
+                  <li class="b3-bab" data-booth="eclat" data-warna="kuning"><h3>Eclat House</h3><p>Rak dinding berbentuk organik dengan lampu hangat, meja resepsionis, dan papan nama timbul.</p></li>
+                  <li class="b3-bab" data-booth="sunkist" data-warna="hitam"><h3>Booth Portable</h3><p>Booth beroda dengan payung krem, keramik merah, dan papan logo Sunkist di bagian depan.</p></li>
+                  <li class="b3-bab" data-booth="glam" data-warna="putih"><h3>Glam Parfume</h3><p>Dinding pink, dua ceruk rak berlis emas, dan meja depan bergelombang.</p></li>
+                  <li class="b3-bab" data-booth="dearme" data-warna="hitam"><h3>Dearme Jewelry</h3><p>Meja pulau lonjong dengan garis lampu LED, dinding pasak, dan papan nama menyala.</p></li>
+                  <li class="b3-bab" data-booth="grandville" data-warna="kuning"><h3>Grandville</h3><p>Panggung putih, papan nama biru, kanopi bertepi gelombang, dan lima rak produk.</p></li>
+                  <li class="b3-bab" data-booth="coconi" data-warna="putih"><h3>Coconi</h3><p>Rak kawat putih di dua dinding, meja pulau tiga tingkat, dan meja kasir bersudut lengkung.</p></li>
+                  <li class="b3-bab" data-booth="imin" data-warna="hitam"><h3>Im'in</h3><p>Dua bingkai lengkung berlampu LED, logo bundar, gantungan, dan rak pajang.</p></li>
+                  <li class="b3-bab" data-booth="milari" data-warna="kuning"><h3>Milari x Maria Karina</h3><p>Booth sudut warna marun dengan papan nama berpendar merah muda dan cermin lengkung emas.</p></li>
+                </ul>
+                    <div class="b3-maju" aria-hidden="true"></div>
                 </div>
             </div>
-            <div class="max-w-[1280px] mx-auto px-4 sm:px-10 py-12">
-                <p class="b3-note">Model dibuat dari foto proyek, jadi ukurannya perkiraan. Bagian yang tidak terlihat di foto dibiarkan polos, dan poster di booth Im'in disederhanakan.</p>
+        </section>
+
+        <section class="b3-layanan" id="layanan">
+            <div class="b3-isi">
+                <h2>Layanan Vendor Booth &amp; Pameran</h2>
+                <dl>
+                  <div><dt>Exhibition Booth</dt><dd>Jasa pembuatan booth pameran custom di Medan sesuai identitas brand Anda untuk menarik perhatian pengunjung.</dd></div>
+                  <div><dt>Event Production</dt><dd>Manajemen produksi event lengkap mulai dari panggung, backdrop, hingga rigging profesional.</dd></div>
+                  <div><dt>Interior Design</dt><dd>Desain dan pengerjaan interior, termasuk pembuatan dan pemasangan lemari.</dd></div>
+                  <div><dt>Portable Booth</dt><dd>Booth praktis, ringan, dan mudah bongkar pasang untuk kebutuhan mobilitas tinggi dan event cepat.</dd></div>
+                </dl>
+                <p class="b3-catatan">Model 3D di atas dibuat dari foto proyek, jadi ukurannya perkiraan. Bagian yang tidak terlihat di foto dibiarkan polos, dan poster di booth Im'in disederhanakan.</p>
             </div>
         </section>
 
@@ -521,7 +342,7 @@
                     </div>
                     <div class="border-2 border-brand-black bg-white p-8">
                         <h3 class="text-lg mb-3">Brand apa saja yang booth-nya pernah dikerjakan?</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed">Beberapa di antaranya Coconi, Dearme Jewelry, Eclat House, Glam Parfume, Grandville, Im’in, dan Milari x Maria Karina. Fotonya ada di bagian portfolio, dan kedelapan booth di sana bisa dilihat dalam 3D.</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">Beberapa di antaranya Coconi, Dearme Jewelry, Eclat House, Glam Parfume, Grandville, Im’in, dan Milari x Maria Karina. Bersama satu booth portable, kedelapan booth ini bisa dilihat dalam 3D di bagian atas halaman.</p>
                     </div>
                     <div class="border-2 border-brand-black bg-white p-8">
                         <h3 class="text-lg mb-3">Bagaimana cara memesan booth pameran?</h3>
@@ -657,7 +478,7 @@
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a aria-label="Hubungi lewat WhatsApp" class="fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center animate-bounce"
+    <a aria-label="Hubungi lewat WhatsApp" class="wa-apung fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center animate-bounce"
         href="https://wa.me/6289512548453" target="_blank"
         style="animation-duration: 2s; animation-iteration-count: infinite;">
         <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -678,20 +499,34 @@
         });
     </script>
 
-    <!-- Booth 3D: three.js baru diunduh saat bagian ini hampir terlihat -->
+    <!-- 3D baru dijalankan saat pengunjung mulai berinteraksi. Berkasnya disiapkan lebih dulu di waktu senggang, kecuali mode hemat data -->
     <script>
         (() => {
-            const root = document.getElementById('booth-3d');
-            const open = () => import('./booth3d/booth3d.js').then(m => m.start(root)).catch(error => {
-                console.error('Booth 3D:', error);
-                root.classList.add('datar');
-                const status = root.querySelector('.b3-status');
-                status.hidden = false;
-                status.textContent = 'Model 3D tidak bisa ditampilkan di perangkat ini. Foto booth tersedia di bagian portfolio.';
-            });
-            new IntersectionObserver((entries, seen) => {
-                if (entries.some(e => e.isIntersecting)) { seen.disconnect(); open(); }
-            }, { rootMargin: '600px' }).observe(root);
+            const root = document.getElementById('portfolio'), tanda = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'pointermove', 'keydown'];
+            let sudah = false;
+            const awal = () => document.documentElement.classList.toggle('di-awal', scrollY < innerHeight * .8);
+            awal(); addEventListener('scroll', awal, { passive: true });
+            const buka = () => {
+                if (sudah) return;
+                sudah = true;
+                tanda.forEach(n => removeEventListener(n, buka));
+                import('./booth3d/booth3d.js').then(m => m.start(root)).catch(error => {
+                    console.error('Booth 3D:', error);
+                    root.classList.add('datar');
+                    const status = root.querySelector('.b3-status');
+                    status.hidden = false;
+                    status.textContent = 'Model 3D tidak bisa ditampilkan di perangkat ini.';
+                });
+            };
+            tanda.forEach(n => addEventListener(n, buka, { passive: true }));
+            if (scrollY > 0) buka();
+            if (!navigator.connection?.saveData) addEventListener('load', () => setTimeout(() => {
+                for (const n of ['booth3d', 'vendor/three.module.min', 'vendor/RoomEnvironment', 'ringan', 'alat', 'eclat', 'logo-eclat']) {
+                    const l = document.createElement('link');
+                    l.rel = 'modulepreload'; l.href = `booth3d/${n}.js`;
+                    document.head.append(l);
+                }
+            }, 1200));
         })();
     </script>
 </body>

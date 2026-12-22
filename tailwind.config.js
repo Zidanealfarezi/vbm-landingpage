@@ -1,9 +1,9 @@
-// Bangun ulang style.css setelah mengubah class di index.html atau scan_portfolio.js:
+// Bangun ulang style.css setelah mengubah class di index.html:
 //   npm i --no-save --no-package-lock tailwindcss@3.4.17 @tailwindcss/forms@0.5.9 @tailwindcss/container-queries@0.1.1
 //   npx tailwindcss -i tailwind.css -o style.css --minify
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    content: ['./index.html', './scan_portfolio.js'],
+    content: ['./index.html'],
     plugins: [require('@tailwindcss/forms'), require('@tailwindcss/container-queries')],
     darkMode: "class",
     theme: {

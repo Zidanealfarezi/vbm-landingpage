@@ -1,21 +1,26 @@
 // Disusun dari foto di folder PORTFOLIO. Satuan: meter (perkiraan); perbandingan ukuran dihitung dari foto.
-import { THREE, mat, box, rod, gambar } from './alat.js';
+import { THREE, pemisah, mat, box, rod, gambar } from './alat.js';
 
 export default async function sunkist() {
   const [tex] = await gambar('papan-sunkist');
   const g = new THREE.Group();
+  const pisah = pemisah(g);
   const orange = mat('#ff5210', { roughness: .22 }), white = mat('#f5f5f3', { roughness: .4 });
   const black = mat('#1a1817', { roughness: .5 }), metal = mat('#b9bcc0', { roughness: .3, metalness: .8 });
   const X = .8, D = .57;
   box(g, orange, -X, X, .757, .878, -D, 0);
+  pisah('Papan meja', [0, 0.5, 0]);
   box(g, orange, -X, X, .086, .204, -D, 0);
+  pisah('Alas dan roda', [0, 0, 0]);
   // Panel depan dan samping; bagian belakang terbuka dengan satu rak
   const b = .02, t = .018;
   box(g, white, -X + b, X - b, .204, .757, -b - t, -b);
   for (const s of [-1, 1]) box(g, white, Math.min(s * (X - b), s * (X - b - t)), Math.max(s * (X - b), s * (X - b - t)), .204, .757, -D + b, -b - t);
+  pisah('Panel dan keramik', [0, 0.12, 0.6]);
   box(g, white, -X + b + t, X - b - t, .204, .21, -D + b, -b - t);
   box(g, white, -X + b + t, X - b - t, .47, .488, -D + b, -b - t);
 
+  pisah('Rak dalam', [0, 0.2, -0.55]);
   // Keramik merah 3 baris, nat putih
   const tile = (w, n) => {
     const c = document.createElement('canvas'), q = 64;
@@ -37,6 +42,7 @@ export default async function sunkist() {
     p.position.set(s * (X - b + .001), .333, -D / 2);
   }
 
+  pisah('Panel dan keramik', [0, 0.12, 0.6]);
   // Papan logo: gambar diambil dari foto, dipotong mengikuti bentuk aslinya
   const o = [[412, 205], [470, 150], [540, 100], [620, 73], [700, 80], [765, 100], [790, 135], [770, 190], [730, 240], [662, 268], [668, 360], [712, 375], [728, 410], [734, 462], [765, 455], [788, 490], [796, 560], [780, 640], [740, 710], [680, 780], [610, 835], [606, 880], [585, 915], [535, 922], [537, 970], [510, 1015], [455, 1033], [395, 1022], [355, 985], [347, 930], [350, 912], [310, 905], [283, 870], [290, 825], [230, 780], [160, 700], [115, 620], [100, 550], [105, 490], [130, 462], [155, 460], [155, 410], [175, 375], [205, 365], [205, 285], [200, 268], [130, 250], [85, 210], [62, 172], [100, 125], [160, 98], [230, 95], [310, 120], [370, 165]];
   const signCurve = new THREE.CatmullRomCurve3(o.map(([x, y]) => new THREE.Vector3(x, -y, 0)), true, 'catmullrom', .35);
@@ -53,8 +59,10 @@ export default async function sunkist() {
     g.add(s);
   };
   sign(.306, -.79, 1.775, .004);
+  pisah('Papan logo', [-0.6, 0.6, 0.35]);
   sign(.286, .03, .5, -b + .002);
 
+  pisah('Panel dan keramik', [0, 0.12, 0.6]);
   // Tiang papan di sudut kiri depan
   box(g, white, -X, -X + .068, .878, 1.86, -.068, 0);
   for (const [x, z, r] of [[-X + .034, .004, 0], [-X - .004, -.034, 1]]) {
@@ -62,6 +70,7 @@ export default async function sunkist() {
     l.position.x = x; l.position.z = z; l.rotation.y = r * Math.PI / 2;
   }
 
+  pisah('Papan logo', [-0.6, 0.6, 0.35]);
   // Payung
   const pz = -.285, R = 1.1, top = 2.345, rim = 2.13, hub = 1.98;
   rod(g, black, [0, .2, pz], [0, top, pz], .019);
@@ -85,6 +94,7 @@ export default async function sunkist() {
   }
   rod(g, black, [0, hub - .04, pz], [0, hub + .03, pz], .034);
 
+  pisah('Payung', [0, 1.0, 0]);
   // Bayangan lembut di bawah booth
   const sc = document.createElement('canvas'); sc.width = 256; sc.height = 128;
   const sx = sc.getContext('2d');
@@ -93,6 +103,7 @@ export default async function sunkist() {
   under.rotation.x = -Math.PI / 2; under.position.set(0, .004, -D / 2);
   g.add(under);
 
+  pisah.lewati();
   // Roda
   for (const x of [-.7, .7]) for (const z of [-.07, -D + .07]) {
     rod(g, orange, [x - .013, .036, z + .015], [x + .013, .036, z + .015], .036);
@@ -100,6 +111,7 @@ export default async function sunkist() {
     box(g, metal, x - .02, x + .02, .066, .086, z - .02, z + .025);
   }
 
+  pisah('Alas dan roda', [0, 0, 0]);
   const sun = new THREE.DirectionalLight('#fff6e6', 1.75);
   sun.position.set(-2.7, 4.2, 2.9);
   sun.castShadow = true;

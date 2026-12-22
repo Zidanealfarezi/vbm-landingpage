@@ -45,6 +45,20 @@ export async function gambar(...names) {
     return t;
   }));
 }
+// Anatomi: kumpulkan objek yang baru ditambahkan menjadi satu bagian bernama.
+// geser = arah bagian itu menjauh saat booth terurai. Lampu (cahaya) tetap di tempat.
+export function pemisah(g) {
+  const ada = new Set(), bagian = g.userData.bagian = {};
+  const baru = () => g.children.filter(o => !ada.has(o));
+  const pisah = (nama, geser) => {
+    let b = bagian[nama];
+    if (!b) { b = bagian[nama] = new THREE.Group(); b.userData.geser = new THREE.Vector3(...geser); }
+    for (const o of baru()) o.isLight || (o.type === 'Object3D' && !o.children.length) ? ada.add(o) : b.add(o);
+    g.add(b); ada.add(b);
+  };
+  pisah.lewati = () => baru().forEach(o => ada.add(o));
+  return pisah;
+}
 export const nyala = (color, k = 1.6) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k) });
 
 // Bidang bergambar; putar = arah hadap (0 ke depan, 90 ke kanan, -90 ke kiri)
