@@ -57,6 +57,21 @@ export async function start(root) {
   const cache = {};
   let booth, cur, id, photo = null, dirty = true, anim = null, raf = 0, visible = true;
 
+  // Perangkat lambat: turunkan ketajaman selama bergerak, kembali tajam saat diam
+  let full = 1, scale = 1, used = 0, last = 0, slow = 0;
+  const sharpness = k => {
+    if (used === full * k) return;
+    used = full * k;
+    renderer.setPixelRatio(used);
+  };
+  const pace = moving => {
+    const now = performance.now(), dt = now - last;
+    last = moving ? now : 0;
+    if (moving && dt < 1000) slow = dt > 40 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 3 && scale > .45) { scale *= .7; slow = 0; }
+    sharpness(moving ? scale : 1);
+  };
+
   const draw = () => {
     raf = 0;
     if (!visible || !cur) return;
@@ -67,8 +82,11 @@ export async function start(root) {
       if (t < 1) more = true; else { const f = anim.done; anim = null; f?.(); }
       dirty = true;
     } else if (!photo && controls.update()) dirty = more = true;
+    const moving = more || !!anim;
+    if (!moving && scale < 1 && used < full) dirty = true;
+    pace(moving);
     if (dirty) { renderer.render(cur.scene, camera); dirty = false; }
-    if (more || anim) kick();
+    if (moving) kick();
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
   const redraw = () => { dirty = true; kick(); };
@@ -167,7 +185,8 @@ export async function start(root) {
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w < 700 ? 1.75 : 2));
+    full = used = Math.min(devicePixelRatio || 1, w < 700 ? 1.75 : 2);
+    renderer.setPixelRatio(full);
     renderer.setSize(w, h, false);
     const refit = booth && !photo && views.querySelector('[aria-pressed=true]');
     camera.aspect = w / h;
