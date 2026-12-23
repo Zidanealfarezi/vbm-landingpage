@@ -20,7 +20,7 @@ export const HALAMAN = [
     berkas: 'booth-portable-medan', menu: 'Booth portable', singkat: 'Ringan, mudah dibongkar pasang, dan bisa dipindah.',
     judul: 'Booth Portable Medan: Ringan dan Mudah Dipindah', layanan: 'Pembuatan booth portable',
     meta: 'Pembuatan booth portable di Medan untuk bazar, event, dan jualan. Ringan, mudah dibongkar pasang, dan didesain sesuai brand. Konsultasi gratis via WhatsApp.',
-    booth: 'sunkist', warna: 'hitam', alt: 'Model 3D booth portable beroda dengan payung krem karya Vendor Booth Medan, terurai menjadi bagian-bagiannya',
+    booth: 'sunkist', warna: 'kuning', alt: 'Model 3D booth portable beroda dengan payung krem karya Vendor Booth Medan, terurai menjadi bagian-bagiannya',
     h1: 'Booth portable di Medan', buka: 'Booth ringan yang mudah dibongkar pasang, untuk bazar, event singkat, dan jualan yang berpindah tempat.',
     tanya: 'Kapan booth portable lebih cocok?',
     poin: [['Sering pindah lokasi', 'Satu booth dipakai lagi di acara berikutnya.'], ['Waktu pasang singkat', 'Bagiannya tidak banyak dan mudah dirakit.'], ['Lahan kecil', 'Cukup untuk satu sampai dua penjaga.'], ['Jualan makanan dan minuman', 'Meja saji, payung, dan papan nama jadi satu.']],
