@@ -1,0 +1,34 @@
+/* Halaman layanan: memakai panggung 3D dari booth3d.css dengan satu model */
+html{scroll-padding-top:72px}
+.b3-satuan .b3-jalur{height:calc(var(--tinggi)*3.6)}
+.b3-satuan .b3-gambar{transform:none}
+.ly-nama{font-size:clamp(30px,3.15vw,50px);margin-bottom:14px}
+.b3-bab .ly-kecil{margin-top:10px;font-size:14px}
+.b3-satuan[data-warna=hitam] .b3-wa{background:#ffde00;color:#0a0a0a}.b3-satuan[data-warna=hitam] .b3-wa:hover{background:#fff}
+:is(.ly-mulai,.ly-tanya,.ly-lain) :is(h2,h3){text-transform:none;letter-spacing:0;line-height:1.08;text-wrap:balance}
+:is(.ly-mulai,.ly-tanya,.ly-lain) h2{font-size:clamp(30px,3.8vw,52px)}
+:is(.b3-layanan,.ly-mulai,.ly-tanya,.ly-lain) .b3-isi{width:100%}
+.ly-tautan{display:inline-block;margin-top:32px;font-weight:800;font-size:17px;padding:12px 0;border-bottom:3px solid #ffde00}
+.ly-tautan:hover{background:#ffde00}
+.ly-mulai{background:#ffde00;padding-block:96px}
+.ly-mulai .b3-isi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.ly-mulai p{font-size:17px;line-height:1.55;max-width:48ch}.ly-mulai h2+p{margin-top:18px}
+.ly-chat{background:#fff;padding:28px;display:grid;gap:24px;justify-items:start}
+.ly-chat p{background:#d9fdd3;padding:18px 20px;border-radius:14px 14px 14px 2px;line-height:1.75;width:100%;max-width:none}
+.ly-chat .b3-wa:hover{background:#ffde00}
+.ly-tanya{background:#f6f7f8;padding-block:96px}
+.ly-tanya .b3-isi>div{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.ly-tanya article{border-top:3px solid #0a0a0a;padding-top:18px}
+.ly-tanya h3{font-size:20px;line-height:1.25}.ly-tanya article p{margin-top:12px;line-height:1.6;color:#3a3a3a}
+.ly-lain{background:#1a1a1a;color:#fff;padding-block:96px}
+.ly-lain ul{margin:40px 0 0;padding:0;list-style:none}
+.ly-lain a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 24px;align-items:baseline;padding:22px 0;border-top:1px solid #ffffff33}
+.ly-lain b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(22px,2.6vw,34px);line-height:1.15}.ly-lain span{color:#d2d2d2}
+.ly-lain a:is(:hover,:focus-visible) b{color:#ffde00}
+@media(max-width:899px){
+.ly-mulai,.ly-tanya,.ly-lain{padding-block:64px}.ly-chat{padding:18px}
+.ly-mulai .b3-isi,.ly-tanya .b3-isi>div,.ly-lain a{grid-template-columns:minmax(0,1fr)}.ly-mulai .b3-isi{gap:28px}
+.ly-chat .b3-wa{width:100%;justify-content:center}
+}
+@media(max-width:899px) and (max-height:611px){.b3-satuan .satu p{display:none}}
+@media(max-width:899px){.b3-satuan .b3-gambar{transform:scale(1.084)}}

@@ -15,6 +15,9 @@ const BOOTH = {
   grandville: { muat: () => import('./grandville.js'), env: .5,  az: [-16, -16, 8],   pol: 70 },
   imin:       { muat: () => import('./imin.js'),       env: .4,  az: [30, 32, -8],    pol: 74 },
   milari:     { muat: () => import('./milari.js'),     env: .45, az: [4, -28, -42],   pol: 72 },
+  // Ilustrasi untuk halaman layanan, bukan proyek
+  lemari:     { muat: () => import('./lemari.js'),     env: .5,  az: [-30, -26, 18],  pol: 76 },
+  panggung:   { muat: () => import('./panggung.js'),   env: .5,  az: [-28, -24, 16],  pol: 74 },
 };
 const AWAL = 2.6;   // panjang bagian pembuka dibanding satu booth
 const jepit = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
