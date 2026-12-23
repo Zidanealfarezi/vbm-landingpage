@@ -32,7 +32,7 @@ export async function start(root) {
   const pm = new THREE.PMREMGenerator(r3), env = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
   const kamera = new THREE.PerspectiveCamera(FOV, 1, .1, 80);
 
-  let W = 1, H = 1, lebar = true, area = {}, raf = 0, kini = -1, posisi = 0, tujuan = 0, tampak = true, tengok = 0, tarik = null;
+  let W = 1, H = 1, L = 1, lebar = true, area = {}, raf = 0, kini = -1, posisi = 0, tujuan = 0, tampak = true, tengok = 0, tarik = null;
   let penuh = 1, skala = 1, pakai = 0, lalu = 0, lambat = 0, selang = 0;
 
   const siap = {};
@@ -77,8 +77,8 @@ export async function start(root) {
     kini = i; bingkai();
     root.dataset.warna = bab[i].dataset.warna;
     bab.forEach((b, j) => b.classList.toggle('kini', j === i));
-    if (i && !siap[ids[i]]?.hasil) { status.textContent = 'Menyiapkan booth…'; status.hidden = false; }
-    muat(i).then(() => { if (kini === i) { status.hidden = true; minta(); } muat(i + 1)?.catch(() => {}); })
+    status.hidden = true;
+    muat(i).then(() => { if (kini === i) minta(); muat(i + 1)?.catch(() => {}); })
       .catch(() => { if (kini === i) { status.textContent = 'Model 3D gagal dimuat. Periksa koneksi, lalu muat ulang.'; status.hidden = false; } });
   }
   const tajam = k => { if (pakai !== penuh * k) { pakai = penuh * k; r3.setPixelRatio(pakai); } };
@@ -112,7 +112,6 @@ export async function start(root) {
       r3.render(h.scene, kamera);
       if (!root.classList.contains('siap')) root.classList.add('siap');
     }
-    root.style.setProperty('--maju', p / (N - 1 + AWAL));
     if (gerak || (h && pakai < penuh)) minta();
   }
   const minta = () => { if (!raf) raf = requestAnimationFrame(gambar); };
@@ -122,12 +121,12 @@ export async function start(root) {
   function bingkai(turun = 0) {
     const buka = kini < 1, tepi = lebar ? Math.max(40, (W - 1360) / 2) : 16;
     const kiri = lebar ? tepi + Math.min(W, 1440) * (buka ? .47 : .3) : tepi, kanan = W - tepi;
-    const y = lebar ? H * .08 : H * (buka ? .3 + turun * .13 : .24), h = lebar ? H * (buka ? .72 : .82) : H * (buka ? .38 : .64);
+    const y = lebar ? L * .08 : L * (buka ? .3 + turun * .13 : .24), h = lebar ? L * (buka ? .72 : .82) : L * (buka ? .38 : .64);
     area = { w: kanan - kiri, h };
     kamera.aspect = W / H; kamera.setViewOffset(W, H, W / 2 - (kiri + kanan) / 2, H / 2 - y - h / 2, W, H);
   }
   function ukur() {
-    W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return;
+    W = stage.clientWidth; H = stage.clientHeight; L = awal[0].clientHeight || H; if (!W || !H) return;   // L = tinggi yang selalu terlihat, tanpa bar browser HP
     lebar = W >= 900;
     bingkai();
     penuh = Math.min(devicePixelRatio || 1, W < 700 ? 1.5 : 1.75); pakai = penuh * skala;
