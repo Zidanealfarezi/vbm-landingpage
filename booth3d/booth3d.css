@@ -41,6 +41,7 @@
 .b3-layanan dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:26px 0;border-bottom:1px solid #0a0a0a33;align-items:baseline}
 .b3-layanan dt{font-family:"Archivo Black",sans-serif;font-size:clamp(21px,2.3vw,30px)}
 .b3-layanan dd{margin:0;font-size:17px;max-width:56ch}
+.b3-layanan dl a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.b3-layanan dl a:hover{text-decoration-color:#ffde00}.b3-layanan dl a:focus-visible{outline:3px solid #0a0a0a;outline-offset:4px}
 .b3-catatan{margin-top:28px;font-size:14px;color:#555;max-width:72ch}
 /* Tanpa JavaScript atau WebGL: halaman biasa dengan daftar booth */
 .b3.datar :is(.b3-jalur,.b3-stage,.b3-awal,.b3-daftar){position:static;height:auto;min-height:0;width:auto}
