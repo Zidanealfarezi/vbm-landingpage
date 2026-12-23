@@ -121,7 +121,7 @@ export async function start(root) {
   function bingkai(turun = 0) {
     const buka = kini < 1, tepi = lebar ? Math.max(40, (W - 1360) / 2) : 16;
     const kiri = lebar ? tepi + Math.min(W, 1440) * (buka ? .47 : .3) : tepi, kanan = W - tepi;
-    const y = lebar ? L * .08 : L * (buka ? .3 + turun * .13 : .24), h = lebar ? L * (buka ? .72 : .82) : L * (buka ? .38 : .64);
+    const y = lebar ? L * .08 : L * (buka ? .28 + turun * (L < 540 ? .29 : .15) : .24), h = lebar ? L * .82 : L * (buka ? .56 - turun * .18 : .64);
     area = { w: kanan - kiri, h };
     kamera.aspect = W / H; kamera.setViewOffset(W, H, W / 2 - (kiri + kanan) / 2, H / 2 - y - h / 2, W, H);
   }
